@@ -6,3 +6,5 @@
 # The site uses the PDF and web-sized photo copies.
 /assets/XZhang_academic.docx
 /assets/initiatives/career_events/*.jpeg
+
+**/*.quarto_ipynb
