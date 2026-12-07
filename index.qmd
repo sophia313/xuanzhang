@@ -21,7 +21,7 @@ about:
       href: https://www.linkedin.com/in/xuan-z-61a9ab179?utm_source=share_via&utm_content=profile&utm_medium=member_ios
     - icon: envelope
       text: Email
-      href: xuanxuan.zhang@mail.utoronto.ca
+      href: mailto:xuanxuan.zhang@mail.utoronto.ca
 ---
 
 ## About me {#CV}
