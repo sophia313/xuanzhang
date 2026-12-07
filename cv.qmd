@@ -75,13 +75,12 @@ $1,200 · [2022]{.cv-date}
 3. **Zhang, X.**\*, Levine, B., Gilboa, A. (2025, May). *The effects of event segmentation on temporal clustering of recalling naturalistic events.* Data Blitz Talk presented at the Toronto Area Memory Group Conference (TAMeG), Toronto, ON, Canada.
 4. Heffernan, E. M.\*, **Zhang, X.**, Wang, M., Mack, M. L. (2023, July). *Attentional flexibility in the face of new information improves learning.* Talk presented at the 33rd Canadian Society for Brain, Behaviour and Cognitive Sciences (CSBBCS), Guelph, ON, Canada.
 
-### Poster Presentations
+### Selected Poster Presentations
 
 1. **Zhang, X.**\*, Gilboa, A., Levine, B. (2026, March). *The effects of event segmentation on temporal organization of free recall using staged events.* Poster presented at the Cognitive Neuroscience Society (CNS), Vancouver, BC, Canada.
-2. **Zhang, X.**, & Supervisor, B. (2025). *Targeted memory reactivation and acoustic cueing during non-REM sleep.* Poster presented at the Cognitive Neuroscience Society (CNS) Annual Meeting.
-3. Jiang, L.\*, **Zhang, X.**, Ryan, J. D., Barense, M. D., & Olsen, R. K. (2024, October). *Exploring the relationship between medial temporal lobe structure and visual discrimination in older adults with varying cognitive abilities.* Poster presented at the Society for Neuroscience (SfN) Annual Meeting, Boston, MA, USA.
-4. **Zhang, X.**\*, Lochner, M.\*, Joseph, K., Gilboa, A. (2024, April). *Exploring knowledge integration: Insights from angular gyrus (AG) and ventrolateral prefrontal cortex (vlPFC) HD-tDCS.* Poster presented at the Cognitive Neuroscience Society (CNS), Toronto, ON, Canada.
-5. Kulkarni, M.\*, Perosa, V., **Zhang, X.**, Femminella, D. G., Hämmerer, D., Callaghan, M. F., Matthews, J. L., Duzel, E., Chen, J. J., Olsen, R. K. (2023, November). *Magnetic resonance angiography of the medial temporal lobe: Benefits of field strength and compressed sensing.* Poster presented at the Society for Neuroscience (SfN), Washington, DC, USA.
+2. Jiang, L.\*, **Zhang, X.**, Ryan, J. D., Barense, M. D., & Olsen, R. K. (2024, October). *Exploring the relationship between medial temporal lobe structure and visual discrimination in older adults with varying cognitive abilities.* Poster presented at the Society for Neuroscience (SfN) Annual Meeting, Boston, MA, USA.
+3. **Zhang, X.**\*, Lochner, M.\*, Joseph, K., Gilboa, A. (2024, April). *Exploring knowledge integration: Insights from angular gyrus (AG) and ventrolateral prefrontal cortex (vlPFC) HD-tDCS.* Poster presented at the Cognitive Neuroscience Society (CNS), Toronto, ON, Canada.
+4. Kulkarni, M.\*, Perosa, V., **Zhang, X.**, Femminella, D. G., Hämmerer, D., Callaghan, M. F., Matthews, J. L., Duzel, E., Chen, J. J., Olsen, R. K. (2023, November). *Magnetic resonance angiography of the medial temporal lobe: Benefits of field strength and compressed sensing.* Poster presented at the Society for Neuroscience (SfN), Washington, DC, USA.
 
 ## Research & Leadership Experience
 
