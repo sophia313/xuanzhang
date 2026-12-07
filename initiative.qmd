@@ -1,0 +1,85 @@
+---
+title: "Initiatives"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    anchor-sections: false
+---
+
+## Rotman Research Insider (RRI) Newsletter {#knowledge-mobilization .initiative .initiative-knowledge-mobilization}
+
+What does a day in a research lab look like? And what can a study on sleep, memory, or aging tell us about our own lives? I co-edit the *Rotman Research Insider* to give readers a way into those conversations. Each issue takes you behind the scenes at the institute, introduces you to the trainees and researchers doing the work, and explores how recent findings connect to everyday life. For me, that’s what makes knowledge mobilization feel tangible. A story about someone’s research can give readers a new way to think about a question they’ve already wondered about.
+
+::: {.newsletter-grid}
+::: {.newsletter-card}
+<div class="newsletter-reader" data-issue="1" data-page-count="4">
+  <img src="assets/initiatives/rri_newsletter/RRI_Newsletter_20260701.cover.jpg" alt="Newsletter issue 1, page 1 of 4" loading="lazy">
+  <button class="newsletter-edge newsletter-edge-prev" type="button" aria-label="Previous page of issue 1" disabled>‹</button>
+  <button class="newsletter-edge newsletter-edge-next" type="button" aria-label="Next page of issue 1">›</button>
+</div>
+<p class="newsletter-page-number" aria-live="polite">Page 1 of 4</p>
+
+::: {.newsletter-card-info}
+**Issue 1 · July 2026**
+
+[Download PDF](assets/initiatives/rri_newsletter/RRI_Newsletter_20260701.pdf){download="RRI Newsletter Issue 1.pdf" aria-label="Download newsletter issue 1 PDF"}
+:::
+:::
+
+::: {.newsletter-card}
+<div class="newsletter-reader" data-issue="2" data-page-count="5">
+  <img src="assets/initiatives/rri_newsletter/RRI_Newsletter_20261001.cover.jpg" alt="Newsletter issue 2, page 1 of 5" loading="lazy">
+  <button class="newsletter-edge newsletter-edge-prev" type="button" aria-label="Previous page of issue 2" disabled>‹</button>
+  <button class="newsletter-edge newsletter-edge-next" type="button" aria-label="Next page of issue 2">›</button>
+</div>
+<p class="newsletter-page-number" aria-live="polite">Page 1 of 5</p>
+
+::: {.newsletter-card-info}
+**Issue 2 · October 2026**
+
+[Download PDF](assets/initiatives/rri_newsletter/RRI_Newsletter_20261001.pdf){download="RRI Newsletter Issue 2.pdf" aria-label="Download newsletter issue 2 PDF"}
+:::
+:::
+
+:::
+
+<script>
+document.querySelectorAll('.newsletter-reader').forEach((reader) => {
+  const image = reader.querySelector('img');
+  const previous = reader.querySelector('.newsletter-edge-prev');
+  const next = reader.querySelector('.newsletter-edge-next');
+  const counter = reader.nextElementSibling;
+  const cover = image.getAttribute('src');
+  const pageCount = Number(reader.dataset.pageCount);
+  let page = 1;
+
+  function turnPage(step) {
+    page += step;
+    image.src = page === 1 ? cover : cover.replace('.cover.jpg', '.page-' + page + '.jpg');
+    image.alt = 'Newsletter issue ' + reader.dataset.issue + ', page ' + page + ' of ' + pageCount;
+    counter.textContent = 'Page ' + page + ' of ' + pageCount;
+
+    const focused = document.activeElement;
+    previous.disabled = page === 1;
+    next.disabled = page === pageCount;
+    if (focused === previous && previous.disabled) next.focus();
+    if (focused === next && next.disabled) previous.focus();
+  }
+
+  previous.addEventListener('click', () => turnPage(-1));
+  next.addEventListener('click', () => turnPage(1));
+});
+</script>
+
+## Career Development & Social Events {#career-development .initiative .initiative-career-development}
+
+“What could I do after grad school?” I’ve asked myself that question plenty of times, and I belive it's the question many of us are working through. It’s hard to picture a career when all you know about it is the job title. That’s part of why I helped organize career social events for fellow trainees. We got to ask people in different fields what they actually do day to day and how they got there. Just as importantly, we got to compare notes with peers who were figuring out their next steps, too. Sometimes you leave with a career path you hadn’t considered. Sometimes you leave with a better question to ask.
+
+::: {.career-gallery}
+![](assets/initiatives/career_events/2026_1069-web.jpg){fig-alt="Attendees seated at tables during a career event presentation." loading="lazy"}
+
+![](assets/initiatives/career_events/2026_1076-web.jpg){fig-alt="A presenter speaking beside a slide at the front of the room." loading="lazy"}
+
+![](assets/initiatives/career_events/2026_1083-web.jpg){fig-alt="Attendees chatting in small groups behind a laptop displaying a timer." loading="lazy"}
+:::

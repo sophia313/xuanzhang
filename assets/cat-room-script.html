@@ -1,0 +1,518 @@
+<script>
+(() => {
+  const game = document.querySelector('#cat-game');
+  const kitten = game.querySelector('.cat-kitten');
+  const head = game.querySelector('.cat-head');
+  const tail = game.querySelector('.cat-tail');
+  const scene = game.querySelector('.cat-scene');
+  const props = game.querySelector('.cat-props');
+  const brush = props.querySelector('[data-care="clean"]');
+  const points = game.querySelector('.cat-points');
+  const heart = game.querySelector('.cat-heart');
+  const hangouts = [
+    { object: game.querySelector('.cat-window') },
+    { object: game.querySelector('.cat-painting'), message: 'Your cat swatted at the painting. It swung on its hook!' },
+    { object: game.querySelector('.cat-plant'), onFloor: true, message: 'Your cat nudged the plant. The pot almost tipped over!' }
+  ];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const status = game.querySelector('.cat-status');
+  const startScreen = game.querySelector('.cat-start');
+  const startButton = game.querySelector('#cat-start');
+  const soundButton = game.querySelector('#cat-sound');
+  const statNames = ['fullness', 'cleanliness', 'mood'];
+  const storageKey = 'xzhang-cat-room-v1';
+  let cat = restore();
+  let audio;
+  let lastHover = -Infinity;
+  let lastUpset = -Infinity;
+  let recentPets = [];
+  let animationTimer;
+  let pointsTimer;
+  let heartTimer;
+  let climbTimer;
+  let mischiefTimer;
+  let wobblingObject;
+  let lastInteraction = performance.now();
+  let walking = false;
+  let walkTimer;
+  let departureTimer;
+  let drag;
+  let suppressBrushClick = false;
+
+  function decayDelay() {
+    return (30 + Math.floor(Math.random() * 21)) * 1000;
+  }
+
+  function restore() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved && (Number.isFinite(saved.nextDecay) || Number.isFinite(saved.lastDecay)) &&
+          statNames.every((name) => Number.isFinite(saved[name]) && saved[name] >= 0 && saved[name] <= 100)) {
+        if (!Number.isFinite(saved.nextDecay)) saved.nextDecay = Date.now() + decayDelay();
+        delete saved.lastDecay;
+        return saved;
+      }
+    } catch {
+      // The room remains playable when browser storage is unavailable.
+    }
+    return null;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(cat));
+    } catch {
+      // Keep the current session playable when storage is unavailable.
+    }
+  }
+
+  function changeStat(name, amount) {
+    cat[name] = Math.min(100, Math.max(0, cat[name] + amount));
+  }
+
+  function applyDecay(now = Date.now()) {
+    if (now < cat.nextDecay) return false;
+
+    // Twenty intervals are enough to empty even a full bar.
+    for (let interval = 0; interval < 20 && now >= cat.nextDecay && !hasDepletedNeed(); interval++) {
+      for (const name of statNames) {
+        changeStat(name, -(5 + Math.floor(Math.random() * 6)));
+      }
+      cat.nextDecay += decayDelay();
+    }
+    if (now >= cat.nextDecay) cat.nextDecay = now + decayDelay();
+    save();
+    return true;
+  }
+
+  function render() {
+    for (const name of statNames) {
+      game.querySelector('[data-stat="' + name + '"]').value = cat[name];
+      game.querySelector('[data-value="' + name + '"]').textContent = cat[name] + '%';
+    }
+    soundButton.textContent = cat.muted ? 'Sound off' : 'Sound on';
+    soundButton.setAttribute('aria-pressed', String(!cat.muted));
+  }
+
+  function announce(message) {
+    status.textContent = message;
+  }
+
+  function hasDepletedNeed() {
+    return statNames.some((name) => cat[name] === 0);
+  }
+
+  function showDeparture(animate = false) {
+    registerInteraction();
+    clearTimeout(walkTimer);
+    clearTimeout(animationTimer);
+    clearTimeout(pointsTimer);
+    clearTimeout(heartTimer);
+    walking = false;
+    drag = undefined;
+    points.textContent = '';
+    heart.hidden = true;
+    kitten.classList.remove('cat-walking', 'cat-reacting', 'cat-upset');
+    brush.classList.remove('cat-dragging');
+    brush.style.translate = '';
+    pickUpBrush(false);
+
+    startScreen.querySelector('h2').textContent = 'Your cat left';
+    const depleted = statNames.filter((name) => cat[name] === 0);
+    const needs = new Intl.ListFormat('en').format(depleted);
+    startScreen.querySelector('p').textContent =
+      'Your cat’s ' + needs + ' reached 0%. Upset, your cat walked out to find someone else to care for it.';
+    startButton.textContent = 'Raise a new kitten';
+    game.querySelector('.cat-play').hidden = true;
+    game.querySelector('.cat-footer').hidden = true;
+    props.hidden = true;
+    kitten.inert = true;
+    startScreen.hidden = false;
+
+    if (animate) {
+      vocalize('upset');
+      startButton.focus();
+    }
+    if (animate && !reducedMotion.matches) {
+      kitten.classList.add('cat-leaving');
+      departureTimer = setTimeout(hideDepartedCat, 650);
+    } else {
+      hideDepartedCat();
+    }
+  }
+
+  function hideDepartedCat() {
+    kitten.hidden = true;
+    kitten.classList.remove('cat-leaving');
+  }
+
+  function openRoom(message) {
+    startScreen.hidden = true;
+    game.querySelector('.cat-play').hidden = false;
+    game.querySelector('.cat-footer').hidden = false;
+    props.hidden = false;
+    kitten.hidden = false;
+    kitten.inert = false;
+    render();
+    announce(message);
+  }
+
+  function unlockSound() {
+    if (cat.muted || !window.AudioContext) return;
+    audio ??= new AudioContext();
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+  }
+
+  const sounds = {
+    pet: { pitches: [390, 490, 365, 260], duration: 0.44, cutoff: 1550 },
+    feed: { pitches: [265, 345, 290, 215], duration: 0.36, cutoff: 1150 },
+    play: { pitches: [480, 690, 600, 515], duration: 0.23, cutoff: 1900, repeat: 0.17 },
+    clean: { pitches: [320, 305, 400, 285], duration: 0.39, cutoff: 1300 },
+    'clean-upset': { pitches: [240, 310, 215, 135], duration: 0.42, cutoff: 970 },
+    upset: { pitches: [105, 118, 90, 68], duration: 0.32, cutoff: 420 }
+  };
+
+  function vocalize(sound = 'pet', delay = 0) {
+    if (cat.muted || !audio) return;
+    if (audio.state === 'suspended') {
+      audio.resume().then(() => {
+        if (audio.state === 'running') vocalize(sound, delay);
+      }).catch(() => {});
+      return;
+    }
+    if (audio.state !== 'running') return;
+    const { pitches, duration, cutoff } = sounds[sound];
+    const growl = sound === 'upset' || sound === 'clean-upset';
+    const start = audio.currentTime + delay;
+    const voice = audio.createOscillator();
+    const filter = audio.createBiquadFilter();
+    const volume = audio.createGain();
+
+    voice.setPeriodicWave(audio.createPeriodicWave(
+      new Float32Array(7),
+      new Float32Array(growl ? [0, 0.65, 0.5, 0.32, 0.18, 0.1, 0.06]
+        : [0, 0.18, 0.65, 0.36, 0.22, 0.09, 0.04])
+    ));
+    voice.frequency.setValueAtTime(pitches[0], start);
+    voice.frequency.exponentialRampToValueAtTime(pitches[1], start + duration * 0.25);
+    voice.frequency.exponentialRampToValueAtTime(pitches[2], start + duration * 0.62);
+    voice.frequency.exponentialRampToValueAtTime(pitches[3], start + duration);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(cutoff, start);
+    filter.frequency.exponentialRampToValueAtTime(cutoff * 0.58, start + duration);
+    volume.gain.setValueAtTime(0.001, start);
+    volume.gain.exponentialRampToValueAtTime(0.07, start + duration * 0.16);
+    volume.gain.exponentialRampToValueAtTime(0.001, start + duration);
+    voice.connect(filter).connect(volume).connect(audio.destination);
+    voice.start(start);
+    voice.stop(start + duration);
+  }
+
+  function react(message, sound = 'pet') {
+    announce(message);
+    vocalize(sound);
+    if (sounds[sound].repeat) vocalize(sound, sounds[sound].repeat);
+    kitten.classList.toggle('cat-upset', sound === 'upset' || sound === 'clean-upset');
+    kitten.classList.add('cat-reacting');
+    clearTimeout(animationTimer);
+    animationTimer = setTimeout(() => kitten.classList.remove('cat-reacting', 'cat-upset'), 350);
+  }
+
+  function reward() {
+    heart.hidden = false;
+    clearTimeout(heartTimer);
+    heartTimer = setTimeout(() => { heart.hidden = true; }, 2400);
+
+    if (cat.muted || !audio) return;
+    const playChime = () => {
+      if (cat.muted || audio.state !== 'running') return;
+      [659.25, 1046.5].forEach((frequency, index) => {
+        const start = audio.currentTime + index * 0.115;
+        const note = audio.createOscillator();
+        const volume = audio.createGain();
+        note.type = 'sine';
+        note.frequency.value = frequency;
+        volume.gain.setValueAtTime(0.001, start);
+        volume.gain.exponentialRampToValueAtTime(0.12, start + 0.015);
+        volume.gain.exponentialRampToValueAtTime(0.001, start + 0.42);
+        note.connect(volume).connect(audio.destination);
+        note.start(start);
+        note.stop(start + 0.42);
+      });
+    };
+    if (audio.state === 'suspended') audio.resume().then(playChime).catch(() => {});
+    else playChime();
+  }
+
+  function registerInteraction() {
+    lastInteraction = performance.now();
+    if (climbTimer === undefined) return;
+    clearTimeout(climbTimer);
+    climbTimer = undefined;
+    clearTimeout(mischiefTimer);
+    wobblingObject?.classList.remove('cat-wobble');
+    wobblingObject = undefined;
+    kitten.classList.remove('cat-climbing');
+  }
+
+  function climbWhileIdle() {
+    if (document.hidden || reducedMotion.matches || walking || drag ||
+        brush.getAttribute('aria-pressed') === 'true' ||
+        performance.now() - lastInteraction < 7000 || climbTimer !== undefined) return;
+    const { object, message, onFloor } = hangouts[Math.floor(Math.random() * hangouts.length)];
+    const target = object.getBoundingClientRect();
+    const catBox = kitten.getBoundingClientRect();
+    kitten.style.setProperty('--climb-x', (target.left + target.width / 2 -
+      catBox.left - catBox.width / 2) + 'px');
+    const landing = onFloor ? target.bottom + catBox.height * 0.45 : target.bottom;
+    kitten.style.setProperty('--climb-y', (Math.min(landing, catBox.bottom) - catBox.bottom) + 'px');
+    kitten.classList.add('cat-climbing');
+    if (message) {
+      mischiefTimer = setTimeout(() => {
+        wobblingObject = object;
+        object.classList.add('cat-wobble');
+        announce(message);
+      }, 1550);
+    }
+    climbTimer = setTimeout(registerInteraction, 3000);
+  }
+
+  function startle(message) {
+    const now = performance.now();
+    if (now - lastUpset < 1200) return;
+    lastUpset = now;
+    applyDecay();
+    if (hasDepletedNeed()) {
+      showDeparture(true);
+      return;
+    }
+    const before = cat.mood;
+    changeStat('mood', -5);
+    save();
+    if (hasDepletedNeed()) {
+      showDeparture(true);
+      return;
+    }
+    render();
+    const loss = before - cat.mood;
+    showPoints(loss ? '−' + loss + ' mood' : '');
+    react(message, 'upset');
+  }
+
+  function greet(petting = false) {
+    const now = performance.now();
+    if (!petting && now - lastHover < 1100) return;
+    lastHover = now;
+    if (petting) {
+      recentPets = recentPets.filter((time) => now - time < 8000).slice(-3);
+      recentPets.push(now);
+      if (recentPets.length >= 4) {
+        startle('Grrr… too many pets. Give your cat a little space.');
+        return;
+      }
+    }
+    if (now - lastUpset >= 1200) react('Meow! Your cat looks up at you.');
+  }
+
+  function showPoints(feedback) {
+    points.textContent = feedback;
+    clearTimeout(pointsTimer);
+    pointsTimer = setTimeout(() => { points.textContent = ''; }, 1700);
+  }
+
+  startButton.addEventListener('click', () => {
+    clearTimeout(departureTimer);
+    kitten.classList.remove('cat-leaving');
+    kitten.style.removeProperty('--cat-position');
+    recentPets = [];
+    lastHover = -Infinity;
+    lastUpset = -Infinity;
+    cat = { fullness: 75, cleanliness: 85, mood: 75, nextDecay: Date.now() + decayDelay(), muted: cat?.muted ?? false };
+    save();
+    openRoom('A kitten was just born!');
+    unlockSound();
+    vocalize();
+    head.focus();
+  });
+
+  function pickUpBrush(selected) {
+    brush.setAttribute('aria-pressed', String(selected));
+    if (selected) announce('Brush selected. Tap the cat to clean it.');
+  }
+
+  function completeCare(action) {
+    applyDecay();
+    if (hasDepletedNeed()) {
+      showDeparture(true);
+      return;
+    }
+    const wasFull = statNames.every((name) => cat[name] === 100);
+    const { stat, amount, message } = {
+      feed: { stat: 'fullness', amount: 5, message: 'Your cat ate a snack.' },
+      play: { stat: 'mood', amount: 5, message: 'Your cat played with the yarn.' },
+      clean: { stat: 'cleanliness', amount: 10, message: 'Your cat got a brushing.' }
+    }[action];
+    const before = cat[stat];
+    changeStat(stat, amount);
+    const gain = cat[stat] - before;
+    const upset = action === 'clean' && Math.random() < 0.35;
+    const beforeMood = cat.mood;
+    if (upset) changeStat('mood', -5);
+    const moodLoss = beforeMood - cat.mood;
+    const feedback = (gain ? '+' + gain + ' ' + stat : stat + ' is full') +
+      (moodLoss ? ' · −' + moodLoss + ' mood' : '');
+
+    save();
+    if (hasDepletedNeed()) {
+      showDeparture(true);
+      return;
+    }
+    render();
+    showPoints(feedback);
+    if (!wasFull && statNames.every((name) => cat[name] === 100)) {
+      announce(message + ' ' + feedback + '. All three bars are full!');
+      vocalize(action);
+      reward();
+    } else {
+      react(message + ' ' + feedback + (upset ? '. A little grumpy!' : '.'), upset ? 'clean-upset' : action);
+    }
+  }
+
+  props.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-care]');
+    if (!button || walking) return;
+    const action = button.dataset.care;
+    if (action === 'clean') {
+      if (event.detail !== 0 && suppressBrushClick) return;
+      pickUpBrush(brush.getAttribute('aria-pressed') !== 'true');
+      return;
+    }
+
+    pickUpBrush(false);
+    unlockSound();
+    const room = scene.getBoundingClientRect();
+    const target = button.getBoundingClientRect();
+    const inset = kitten.offsetWidth / 2;
+    const position = Math.max(inset, Math.min(room.width - inset, target.left - room.left + target.width / 2));
+    kitten.style.setProperty('--cat-position', 100 * position / room.width + '%');
+    walking = true;
+    kitten.classList.add('cat-walking');
+    walkTimer = setTimeout(() => {
+      walking = false;
+      kitten.classList.remove('cat-walking');
+      completeCare(action);
+    }, reducedMotion.matches ? 0 : 450);
+  });
+
+  brush.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0 || walking) return;
+    suppressBrushClick = false;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    brush.setPointerCapture(event.pointerId);
+  });
+
+  brush.addEventListener('pointermove', (event) => {
+    if (drag?.id !== event.pointerId) return;
+    const x = event.clientX - drag.x;
+    const y = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(x, y) < 6) return;
+    drag.moved = true;
+    brush.classList.add('cat-dragging');
+    brush.style.translate = x + 'px ' + y + 'px';
+  });
+
+  function releaseBrush(event) {
+    if (drag?.id !== event.pointerId) return;
+    const moved = drag.moved;
+    drag = undefined;
+    brush.classList.remove('cat-dragging');
+    brush.style.translate = '';
+    if (!moved) return;
+
+    suppressBrushClick = true;
+    pickUpBrush(false);
+    const box = kitten.getBoundingClientRect();
+    if (event.type === 'pointerup' && !walking &&
+        event.clientX >= box.left && event.clientX <= box.right &&
+        event.clientY >= box.top && event.clientY <= box.bottom) {
+      unlockSound();
+      completeCare('clean');
+    }
+  }
+
+  brush.addEventListener('pointerup', releaseBrush);
+  brush.addEventListener('pointercancel', releaseBrush);
+  brush.addEventListener('lostpointercapture', releaseBrush);
+
+  soundButton.addEventListener('click', () => {
+    cat.muted = !cat.muted;
+    unlockSound();
+    save();
+    render();
+  });
+
+  head.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'touch' && !walking && !drag && climbTimer === undefined &&
+        brush.getAttribute('aria-pressed') !== 'true') {
+      registerInteraction();
+      greet();
+    }
+  });
+  head.addEventListener('click', () => {
+    if (walking) return;
+    unlockSound();
+    if (brush.getAttribute('aria-pressed') === 'true') {
+      pickUpBrush(false);
+      completeCare('clean');
+      return;
+    }
+    greet(true);
+  });
+
+  function touchTail() {
+    if (walking || drag || climbTimer !== undefined ||
+        brush.getAttribute('aria-pressed') === 'true') return;
+    registerInteraction();
+    startle('Grrr… your cat doesn’t like having its tail touched.');
+  }
+
+  tail.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'touch') touchTail();
+  });
+  tail.addEventListener('click', () => {
+    unlockSound();
+    touchTail();
+  });
+
+  function refresh() {
+    if (!cat || hasDepletedNeed()) return;
+    if (applyDecay()) {
+      if (hasDepletedNeed()) {
+        showDeparture(!document.hidden);
+        return;
+      }
+      render();
+      announce('Some time has passed. Your cat could use a little care.');
+    }
+    climbWhileIdle();
+  }
+
+  if (cat) {
+    document.addEventListener('click', unlockSound, { once: true });
+    const decayed = !hasDepletedNeed() && applyDecay();
+    if (hasDepletedNeed()) {
+      showDeparture();
+    } else {
+      if (!decayed) save();
+      openRoom(decayed ? 'Welcome back. Your cat could use a little care.' : 'Your cat is happy to see you.');
+    }
+  }
+
+  setInterval(refresh, 1000);
+  game.addEventListener('pointerdown', registerInteraction, true);
+  game.addEventListener('keydown', registerInteraction, true);
+  game.addEventListener('click', registerInteraction, true);
+  document.addEventListener('visibilitychange', registerInteraction);
+  document.addEventListener('visibilitychange', refresh);
+})();
+</script>

@@ -1,0 +1,8 @@
+/.quarto/
+/_site/
+.DS_Store
+.Rhistory
+
+# The site uses the PDF and web-sized photo copies.
+/assets/XZhang_academic.docx
+/assets/initiatives/career_events/*.jpeg

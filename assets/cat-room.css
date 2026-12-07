@@ -1,0 +1,385 @@
+.cat-game {
+  display: grid;
+  max-width: 58rem;
+  margin: 0 auto 2rem;
+  overflow: hidden;
+  color: #181818;
+  background: #f8f8f8;
+  border: 1px solid #777;
+  border-radius: 1rem;
+  font-family: ui-monospace, monospace;
+}
+
+.cat-game [hidden] { display: none; }
+
+.cat-scene {
+  position: relative;
+  grid-row: 1;
+  height: clamp(16rem, 43vw, 24rem);
+  overflow: hidden;
+  border-bottom: 2px solid #222;
+  background: linear-gradient(#e7e7e7 0 67%, transparent 67%),
+    repeating-linear-gradient(0deg, #ccc 0 1px, #f5f5f5 1px 24px);
+}
+
+.cat-window {
+  position: absolute;
+  top: 11%;
+  left: 15%;
+  width: clamp(5rem, 18%, 10rem);
+  height: 39%;
+  border: 5px solid #222;
+  box-shadow: 0 5px #777;
+  background: linear-gradient(90deg, transparent 48%, #222 48% 52%, transparent 52%),
+    linear-gradient(transparent 48%, #222 48% 52%, transparent 52%),
+    radial-gradient(circle at 68% 23%, #fff 0 10%, transparent 11%),
+    linear-gradient(145deg, #aaa, #eee);
+}
+
+.cat-painting {
+  position: absolute;
+  top: 14%;
+  right: 26%;
+  width: clamp(3.4rem, 12%, 6.5rem);
+  aspect-ratio: 4 / 3;
+  border: 4px solid #333;
+  box-shadow: inset 0 0 0 3px #fafafa, 2px 3px #aaa;
+  background: radial-gradient(circle at 72% 30%, #fafafa 0 8%, transparent 9%),
+    linear-gradient(145deg, transparent 51%, #777 52%),
+    linear-gradient(35deg, #555 40%, #bbb 41%);
+  transform-origin: top center;
+}
+
+.cat-plant {
+  position: absolute;
+  right: 13%;
+  bottom: 31%;
+  width: 3.4rem;
+  height: 4.6rem;
+  transform-origin: bottom center;
+}
+
+.cat-plant span {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 32% 32%, #444 0 15%, transparent 16%),
+    radial-gradient(ellipse at 65% 22%, #555 0 15%, transparent 16%),
+    radial-gradient(ellipse at 64% 47%, #333 0 14%, transparent 15%),
+    linear-gradient(90deg, transparent 47%, #444 47% 53%, transparent 53%) center / 100% 70% no-repeat;
+}
+
+.cat-plant::after {
+  content: "";
+  position: absolute;
+  inset: 63% 17% 0;
+  clip-path: polygon(0 0, 100% 0, 83% 100%, 17% 100%);
+  background: repeating-linear-gradient(90deg, #333 0 3px, #555 3px 5px);
+}
+
+.cat-painting.cat-wobble { animation: cat-wobble 1.2s ease-in-out; }
+.cat-plant.cat-wobble { --cat-tip: 32deg; animation: cat-wobble 1.2s ease-in-out; }
+
+@keyframes cat-wobble {
+  25% { rotate: var(--cat-tip, 14deg); }
+  52% { rotate: -9deg; }
+  75% { rotate: 5deg; }
+}
+
+.cat-rug {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  width: min(72%, 31rem);
+  height: 26%;
+  transform: translateX(-50%);
+  border: 2px solid #555;
+  border-radius: 50%;
+  background: repeating-linear-gradient(105deg, #d2d2d2 0 5px, #eee 5px 10px);
+}
+
+.cat-props {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cat-game .cat-props button {
+  position: absolute;
+  bottom: 5%;
+  display: grid;
+  justify-items: center;
+  pointer-events: auto;
+  align-content: end;
+  gap: 0.3rem;
+  min-width: 5rem;
+  padding: 0.35rem;
+  border-color: transparent;
+  background: rgb(250 250 250 / 85%);
+  color: #181818;
+  font-size: 0.73rem;
+}
+
+.cat-game .cat-props button:hover,
+.cat-game .cat-props button[aria-pressed="true"] { border-color: #555; }
+
+.cat-props [data-care="feed"] { left: 3%; }
+.cat-props [data-care="play"] { left: 59%; transform: translateX(-50%); }
+.cat-props [data-care="clean"] { right: 3%; touch-action: none; cursor: grab; }
+.cat-props [data-care="clean"].cat-dragging { z-index: 1; cursor: grabbing; }
+
+.cat-points {
+  position: absolute;
+  z-index: 1;
+  top: -2.3rem;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.35rem;
+  background: #222;
+  color: white;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cat-points:empty { display: none; }
+.cat-points:not(:empty) { animation: cat-points-in 260ms ease-out; }
+
+.cat-heart {
+  position: absolute;
+  z-index: 1;
+  top: -1rem;
+  right: 0;
+  color: #202020;
+  font-size: 1.75rem;
+  line-height: 1;
+  text-shadow: 0 0 4px white;
+  pointer-events: none;
+  animation: cat-points-in 260ms ease-out;
+}
+
+@keyframes cat-points-in {
+  from { transform: translateY(0.5rem); opacity: 0; }
+}
+
+.cat-kitten.cat-walking .cat-body { animation: cat-step 220ms ease-in-out infinite alternate; }
+
+.cat-kitten.cat-climbing {
+  animation: cat-climb 3s ease-in-out;
+}
+
+.cat-kitten.cat-leaving {
+  animation: cat-leave 650ms ease-in forwards;
+}
+
+@keyframes cat-leave {
+  to { translate: 100vw 0; opacity: 0; }
+}
+
+@keyframes cat-climb {
+  0%, 100% { translate: 0 0; }
+  24% { translate: var(--climb-x) 0; }
+  39% { translate: var(--climb-x) calc(var(--climb-y) * 0.55); }
+  54%, 72% { translate: var(--climb-x) var(--climb-y); }
+  87% { translate: var(--climb-x) 0; }
+}
+
+@keyframes cat-step {
+  to { transform: translateY(-0.24rem) rotate(5deg); }
+}
+
+.cat-bowl {
+  width: 2.75rem;
+  height: 1.2rem;
+  border: 2px solid #222;
+  border-radius: 40% 40% 45% 45%;
+  background: radial-gradient(circle at 35% 25%, #222 0 10%, transparent 11%),
+    radial-gradient(circle at 62% 24%, #222 0 12%, transparent 13%), #ddd;
+}
+
+.cat-toy {
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 2px solid #222;
+  border-radius: 50%;
+  background: repeating-linear-gradient(45deg, #555 0 2px, #eee 2px 5px);
+}
+
+.cat-brush {
+  position: relative;
+  width: 2.55rem;
+  height: 0.7rem;
+  margin-bottom: 0.3rem;
+  border: 2px solid #222;
+  border-radius: 0.4rem;
+  background: #aaa;
+  transform: rotate(-16deg);
+}
+
+.cat-brush::after {
+  position: absolute;
+  content: "";
+  inset: 100% 42% auto 12%;
+  height: 0.35rem;
+  background: repeating-linear-gradient(90deg, #222 0 1px, transparent 1px 3px);
+}
+
+.cat-kitten {
+  position: absolute;
+  bottom: 28%;
+  left: var(--cat-position, 50%);
+  transition: left 450ms ease-in-out;
+  width: 8rem;
+  height: 8rem;
+  transform: translateX(-50%);
+}
+
+.cat-game button.cat-tail {
+  position: absolute;
+  bottom: 0.5rem;
+  right: -0.75rem;
+  width: 4rem;
+  height: 2.5rem;
+  padding: 0;
+  background: transparent;
+  border: 0.65rem solid #252525;
+  border-top: 0;
+  border-left: 0;
+  border-radius: 0 0 80% 0;
+}
+
+.cat-kitten.cat-upset .cat-face::after {
+  border-radius: 50% 50% 0 0;
+  height: 0.4rem;
+}
+
+.cat-body {
+  position: absolute;
+  bottom: 0;
+  left: 2rem;
+  width: 4.4rem;
+  height: 4.9rem;
+  border-radius: 55% 55% 40% 40%;
+  background: radial-gradient(ellipse at 55% 55%, #eee 0 28%, transparent 29%), #252525;
+}
+
+.cat-game .cat-head {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.75rem;
+  width: 5.6rem;
+  height: 3.85rem;
+  padding: 0;
+  border: 0;
+  border-radius: 43%;
+  background: #252525;
+  color: white;
+}
+
+.cat-head::before, .cat-head::after {
+  content: "";
+  position: absolute;
+  top: -1rem;
+  width: 1.7rem;
+  height: 1.8rem;
+  background: #252525;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.cat-head::before { left: 0.3rem; }
+.cat-head::after { right: 0.3rem; transform: scaleX(-1); }
+
+.cat-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.cat-eye {
+  width: 1.13rem;
+  aspect-ratio: 1;
+  border: 2px solid #f8f8f8;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, white 0 15%, transparent 17%),
+    radial-gradient(circle at 70% 68%, #aaa 0 10%, transparent 12%), #111;
+}
+
+.cat-face::after {
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  width: 0.48rem;
+  height: 0.27rem;
+  border-radius: 50% 50% 65% 65%;
+  background: #eee;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.cat-kitten.cat-reacting .cat-head { animation: cat-bob 340ms ease-in-out; }
+
+@keyframes cat-bob {
+  50% { transform: translateY(-0.25rem) rotate(-6deg); }
+}
+
+.cat-start, .cat-play { padding: clamp(1rem, 4vw, 2rem); }
+
+.cat-start h2 {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.cat-start p { margin-bottom: 1rem; }
+
+.cat-game button {
+  padding: 0.65rem 1rem;
+  border: 2px solid #222;
+  border-radius: 0.45rem;
+  background: #222;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cat-game button:hover { background: #444; }
+
+.cat-game button:focus-visible {
+  outline: 3px dashed #555;
+  outline-offset: 3px;
+}
+
+.cat-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.cat-status { margin-bottom: 1rem; }
+.cat-stats output { display: block; font-weight: bold; }
+.cat-stats progress { display: block; width: 100%; accent-color: #222; }
+
+.cat-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem clamp(1rem, 4vw, 2rem);
+  border-top: 1px solid #ccc;
+  font-size: 0.8rem;
+}
+
+.cat-footer p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-kitten { transition: none; }
+  .cat-kitten.cat-walking .cat-body, .cat-points:not(:empty), .cat-heart,
+  .cat-kitten.cat-climbing,
+  .cat-kitten.cat-reacting .cat-head { animation: none; }
+}

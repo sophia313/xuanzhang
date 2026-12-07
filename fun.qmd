@@ -1,0 +1,56 @@
+---
+title: "Cat Room"
+page-layout: full
+format:
+  html:
+    toc: false
+    css:
+      - styles.css
+      - assets/cat-room.css
+    include-after-body: assets/cat-room-script.html
+---
+
+```{=html}
+<div class="cat-game" id="cat-game">
+  <section class="cat-start">
+    <h2>A room for one small cat</h2>
+    <p>Bring a kitten into the world and make this little room its home.</p>
+    <button type="button" id="cat-start">Start raising a cat</button>
+  </section>
+
+  <div class="cat-play" hidden>
+    <p class="cat-status" role="status"></p>
+    <div class="cat-stats">
+      <label>Fullness <output data-value="fullness"></output><progress data-stat="fullness" max="100" value="100"></progress></label>
+      <label>Cleanliness <output data-value="cleanliness"></output><progress data-stat="cleanliness" max="100" value="100"></progress></label>
+      <label>Mood <output data-value="mood"></output><progress data-stat="mood" max="100" value="100"></progress></label>
+    </div>
+
+  </div>
+
+  <div class="cat-scene">
+    <div class="cat-window" aria-hidden="true"></div>
+    <div class="cat-painting" aria-hidden="true"></div>
+    <div class="cat-plant" aria-hidden="true"><span></span></div>
+    <div class="cat-rug" aria-hidden="true"></div>
+    <div class="cat-props" hidden>
+      <button type="button" data-care="feed" aria-label="Feed your cat with the food bowl"><span class="cat-bowl" aria-hidden="true"></span>Food bowl</button>
+      <button type="button" data-care="play" aria-label="Play with your cat with the yarn ball"><span class="cat-toy" aria-hidden="true"></span>Yarn ball</button>
+      <button type="button" data-care="clean" aria-label="Pick up the brush" aria-pressed="false"><span class="cat-brush" aria-hidden="true"></span>Brush</button>
+    </div>
+    <div class="cat-kitten" hidden>
+      <span class="cat-points" aria-hidden="true"></span>
+      <span class="cat-heart" aria-hidden="true" hidden>♥</span>
+      <button class="cat-tail" type="button" aria-label="Touch the cat’s tail"></button>
+      <div class="cat-body" aria-hidden="true"></div>
+      <button class="cat-head" type="button" aria-label="Pet your cat’s head">
+        <span class="cat-face" aria-hidden="true"><span class="cat-eye"></span><span class="cat-eye"></span></span>
+      </button>
+    </div>
+  </div>
+  <footer class="cat-footer" hidden>
+    <p>Drag the brush onto the cat, or select the brush and then the cat. Needs drop by 5–10 points every 30–50 seconds.</p>
+    <button id="cat-sound" type="button" aria-pressed="true">Sound on</button>
+  </footer>
+</div>
+```

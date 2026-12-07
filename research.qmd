@@ -1,0 +1,43 @@
+---
+title: "Research Areas"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    anchor-sections: false
+---
+
+## Event segmentation and memory {#event-segmentation-and-memory .research-topic .research-topic-events}
+
+We experience the world as a continuous stream of information, but our brains parse this stream into discrete events. This process, known as event segmentation, is crucial for memory formation and retrieval. I'm interested in knowing how these boundaries influence the temporal organization and recall of memories, and whether people's recall would differ depending on various context changes. 
+
+<details class="research-activity">
+<summary>Try it with your morning routine</summary>
+
+Think back to this morning. Where would you put a boundary between two events? Now imagine describing the morning to a friend. Do your memories come out in the same groups you just marked?
+
+[Read my preprint on event structure and free recall](https://doi.org/10.31234/osf.io/muryv_v2).
+
+</details>
+
+## Naturalistic paradigms {#naturalistic-paradigms .research-topic .research-topic-naturalistic}
+
+Naturalistic paradigms involve studying cognitive processes in more ecologically valid settings, moving beyond traditional laboratory tasks. A big chunk of my research employs naturalistic stimuli and environments to better understand how the brain processes information in real-world contexts.
+
+<details class="research-activity">
+<summary>Compare two ways to test memory</summary>
+
+Imagine learning a list of objects, then imagine seeing the same objects in a short film. In the film, the setting, actions, and order of events give you extra ways to connect what you see. Which details would you expect to remember in each case?
+
+</details>
+
+## Sleep and memory {#sleep-and-memory .research-topic .research-topic-sleep}
+
+Sleep plays a vital role in memory consolidation, the process by which new memories are stabilized and transferred to long-term storage. Part of my research examines how sleep affects the organization of episodic memories, by using targeted memory reactivation techniques (TMR).
+
+<details class="research-activity">
+<summary>See how a sound can cue a memory</summary>
+
+In a targeted memory reactivation experiment, participants learn material paired with sounds. During sleep, researchers quietly replay some of those sounds. A later memory test compares recall for material paired with replayed sounds and material paired with sounds that were held back.
+
+</details>

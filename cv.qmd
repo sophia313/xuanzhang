@@ -1,0 +1,147 @@
+---
+title: "Curriculum Vitae"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+::: {.cv-intro}
+**Xuan Zhang**\
+Ph.D. Student in Psychology | Cognitive Neuroscience
+
+[Download full CV (PDF)](assets/XZhang_academic.pdf){.btn .btn-primary download="Xuan Zhang - CV.pdf"}
+:::
+
+## Education
+
+**Ph.D. in Psychology (Cognitive Neuroscience)** — *University of Toronto*\
+[2024 – Present]{.cv-date}
+
+* Advisors: Drs. Brian Levine & Asaf Gilboa
+
+**Visiting Student** — *Northwestern University*\
+[Summer 2024]{.cv-date}
+
+* Advisor: Dr. Kenneth Paller
+
+**Honours Bachelor of Science (B.Sc.)** — *University of Toronto*\
+[2018 – 2022]{.cv-date}
+
+* Advisors: Drs. Asaf Gilboa & Michael Mack
+
+## Selected Research Grants & Fellowships
+*(Lifetime award value: $214,870)*
+
+**Canada Graduate Research Scholarship - Doctoral (CGRSD)** — *NSERC*\
+$120,000 over 3 years · [2026 – 2029]{.cv-date}
+
+**AgeTech EPIC-AT Fellowship** — *EPIC*\
+$16,000 over 1 year · [2026 – 2027]{.cv-date}
+
+**UTFA Al Miller Memorial Award**\
+$2,500 over 1 year · [2026]{.cv-date}
+
+**Ontario Graduate Scholarship** — *OGS*\
+$15,000 over 1 year · [2025 – 2026]{.cv-date}
+
+**Soupcoff Family Research Grant**\
+$5,000 over 1 year · [2025 – 2026]{.cv-date}
+
+**Michael Smith Foreign Supplement** — *MSFS*\
+$6,000 · [2024]{.cv-date}
+
+**Canadian Graduate Scholarship-Master** — *CGSM*\
+$27,000 over 1 year · [2024 – 2025]{.cv-date}
+
+**University of Toronto Excellence Award**\
+$8,800 · [2022]{.cv-date}
+
+**Undergraduate Research Fund**\
+$1,200 · [2022]{.cv-date}
+
+## Publications & Manuscripts
+
+### Journal Articles & Preprints 
+1. **Zhang, X.**, Diamond, N. B., Armson, M., Gilboa, A., & Levine, B. (2026). Free recall is sculpted by naturalistic event structure. [PsyArXiv preprint](https://osf.io/preprints/psyarxiv/muryv_v2).
+2. **Zhang, X.**, Lochner M, Joseph K, Gilboa A. (2026). Neural substrates of knowledge integration: differential effects of high-definition transcranial direct current stimulation (HD-tDCS) on angular gyrus and ventrolateral prefrontal cortex *PeerJ*. 14:e21761. [DOI](https://doi.org/10.7717/peerj.21761).
+
+## Presentations
+
+### Talks & Oral Presentations 
+
+1. **Zhang, X.**\*, Levine, B., Gilboa, A. (2026, June). *Naturalistic event structure shapes free recall: toward targeted memory reactivation.* Talk presented at the MEEP Summer School on Memory and Sleep, Heidelberg, Germany.
+2. **Zhang, X.**\* (2025, October). *Introduction to targeted memory reactivation (TMR).* Talk presented at the Rotman Research Methods Club, Baycrest, Toronto, ON, Canada.
+3. **Zhang, X.**\*, Levine, B., Gilboa, A. (2025, May). *The effects of event segmentation on temporal clustering of recalling naturalistic events.* Data Blitz Talk presented at the Toronto Area Memory Group Conference (TAMeG), Toronto, ON, Canada.
+4. Heffernan, E. M.\*, **Zhang, X.**, Wang, M., Mack, M. L. (2023, July). *Attentional flexibility in the face of new information improves learning.* Talk presented at the 33rd Canadian Society for Brain, Behaviour and Cognitive Sciences (CSBBCS), Guelph, ON, Canada.
+
+### Poster Presentations
+
+1. **Zhang, X.**\*, Gilboa, A., Levine, B. (2026, March). *The effects of event segmentation on temporal organization of free recall using staged events.* Poster presented at the Cognitive Neuroscience Society (CNS), Vancouver, BC, Canada.
+2. **Zhang, X.**, & Supervisor, B. (2025). *Targeted memory reactivation and acoustic cueing during non-REM sleep.* Poster presented at the Cognitive Neuroscience Society (CNS) Annual Meeting.
+3. Jiang, L.\*, **Zhang, X.**, Ryan, J. D., Barense, M. D., & Olsen, R. K. (2024, October). *Exploring the relationship between medial temporal lobe structure and visual discrimination in older adults with varying cognitive abilities.* Poster presented at the Society for Neuroscience (SfN) Annual Meeting, Boston, MA, USA.
+4. **Zhang, X.**\*, Lochner, M.\*, Joseph, K., Gilboa, A. (2024, April). *Exploring knowledge integration: Insights from angular gyrus (AG) and ventrolateral prefrontal cortex (vlPFC) HD-tDCS.* Poster presented at the Cognitive Neuroscience Society (CNS), Toronto, ON, Canada.
+5. Kulkarni, M.\*, Perosa, V., **Zhang, X.**, Femminella, D. G., Hämmerer, D., Callaghan, M. F., Matthews, J. L., Duzel, E., Chen, J. J., Olsen, R. K. (2023, November). *Magnetic resonance angiography of the medial temporal lobe: Benefits of field strength and compressed sensing.* Poster presented at the Society for Neuroscience (SfN), Washington, DC, USA.
+
+## Research & Leadership Experience
+
+**Co-editor-in-Chief** — *Rotman Research Newsletter*\
+[2026 – Present]{.cv-date}
+
+**Steering Committee Member** — *Research Training Centre, Baycrest Hospital*\
+[2025 – Present]{.cv-date}
+
+**Career Event Co-organizer** — *PsychologyGraduate Students' Association*\
+[2024 – 2026]{.cv-date}
+
+**Symposium Chair & Co-president** — *Psychology Graduate Students' Association*\
+[2024 – 2025]{.cv-date}
+
+**Student Department Representative** — *Graduate Chair Advisory Committee*\
+[2025]{.cv-date}
+
+**Panelist** — *Equity, Diversity, Inclusion (EDI) Summer Psychology Research Initiative (SPRINT)*\
+[2025]{.cv-date}
+
+
+## Teaching
+
+### Guest Instructor
+
+- **PSY372** — Human Memory · [Fall 2026]{.cv-date}
+
+### Teaching Assistantships
+
+- **PSY100** — Introduction of Psychology · [Fall 2026]{.cv-date}
+- **PSY494** — Physiology and Psychology of Emotion · [Summer 2026]{.cv-date}
+- **PSY390** — Behaviour Genetics · [Winter 2026]{.cv-date}
+- **PSY201** — Introduction to Statistics · [Fall 2025]{.cv-date}
+- **PSY270** — Introduction to Cognitive Psychology · [Winter 2025]{.cv-date}
+- **PSY313** — Introduction to Cognitive Development · [Fall 2024]{.cv-date}
+
+
+## Mentoring Experience
+
+### Mentored Students
+
+**Leo (Chenwei) Zhang**\
+*Summer research student, University of Waterloo* · [2026 – Present]{.cv-date}
+
+**Darin Lei**\
+*Research project student, University of Toronto* · [Winter 2026]{.cv-date}
+
+**Jennifer Zhavoronkova**\
+*Summer research student, University of Ottawa* · [Summer 2025]{.cv-date}
+
+**Michael Lochner**\
+*Undergraduate thesis student, York University* · [2022 – 2024]{.cv-date}\
+Current role: Lab Manager
+
+## Certificates
+
+* **Business Fundamentals Certificate** — *GMCA, University of Toronto*\ · [2026]{.cv-date}
+* **MATLAB Certified** — *MathWorks*\ · [2025]{.cv-date}
+* **CPD Certificate in Clinical Neuroimaging** — *University of Oxford*\ · [2023]{.cv-date}
+
+
+

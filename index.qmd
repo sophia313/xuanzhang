@@ -1,0 +1,57 @@
+---
+title: "Xuan S. Zhang"
+toc: false
+image: assets/profile.jpg
+about:
+  template: trestles
+  image-width: 10em
+  image-shape: round
+  links:
+    - icon: mortarboard
+      text: Google Scholar
+      href: "https://scholar.google.com/citations?hl=en&user=tsTx41gAAAAJ&view_op=list_works&sortby=title"
+    - icon: orcid
+      text: ORCID
+      href: https://orcid.org/0009-0001-8721-5914
+    - icon: github
+      text: GitHub
+      href: https://github.com/sophia313
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/xuan-z-61a9ab179?utm_source=share_via&utm_content=profile&utm_medium=member_ios
+    - icon: envelope
+      text: Email
+      href: xuanxuan.zhang@mail.utoronto.ca
+---
+
+## About me {#CV}
+
+Hey readers! 👋 I'm a doctoral student studying cognitive neuroscience at the University of Toronto.
+
+I study how our environmental contexts shape the way we organize and recall memories. I use real-life event paradigms, behavioural analysis, EEG, and non-invasive sleep interventions to explore how memories form and how we retrieve them.
+
+Outside the lab, I take part in departmental leadership and create accessible resources that share cognitive science with the community.
+
+If you're interested in my work or similar initiatives, feel free to reach out by email or connect on LinkedIn!
+
+---
+
+## Methodological Toolkit {#toolkit}
+
+* **Analysis:** R (`lme4`, `emmeans`, `tidyverse`, `ggplot2`), Python (`networkx`, `scikit-learn`, `boot`), and MATLAB (`EEGLAB`)
+* **Experiment development:** PsychoPy and JavaScript (`jsPsych`)
+* **Other coding tools:** SQLite, Bash, and HTML/CSS
+* **Neuroimaging Analysis:** ASHS, ITK-SNAP, FSL
+* **Open science:** Git and GitHub, Open Science Framework, and reproducible workflows in R and Quarto
+
+---
+
+## News {#news}
+
+*2026 November* — 📝 Good news continued til the end of the year! I just submitted my first PhD paper! [Read the preprint on PsyArXiv](https://doi.org/10.31234/osf.io/muryv_v2).
+
+*2026 October* — 🎉 My first paper on the HD-tDCS effects of the left angular gyrus and left ventromedial prefrontal cortex has been accepted for publication in *PeerJ*! [Read the article on PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13651779/).
+
+*2026 August* — 🏅 Just got awarded the EPIC-AT Fellowship! 
+
+*2026 April* — 🎓 Excited to share that I received the Canada Graduate Research Scholarship - Doctoral Program (CGRSD) for my research on naturalistic recall and sleep TMR!

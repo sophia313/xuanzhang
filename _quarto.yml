@@ -1,0 +1,32 @@
+project:
+  type: website
+  resources:
+    - "assets/XZhang_academic.pdf"
+    - "assets/initiatives/rri_newsletter/*.pdf"
+    - "assets/initiatives/rri_newsletter/*.jpg"
+
+website:
+  title: "Xuan Zhang"
+  navbar:
+    background: "#24364B"
+    foreground: "#F1F5F9"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: cv.qmd
+        text: CV
+      - href: research.qmd
+        text: Research
+      - href: initiative.qmd
+        text: Initiatives
+      - href: fun.qmd
+        text: Fun
+
+format:
+  html:
+    theme: darkly
+    css: styles.css
+    toc: true
+
+
+
